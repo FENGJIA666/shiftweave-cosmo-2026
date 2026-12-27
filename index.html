@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f5ed">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>ShiftWeave · Volunteer cover</title>
+<link rel="stylesheet" href="styles.css">
+<script src="solver.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<header><div class="wrap top">
+<div class="brand"><svg width="36" height="36" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#172c31"/><path d="M7 11h5c10 0 8 18 17 18h4" stroke="#ffcd50" stroke-width="4" stroke-linecap="round"/><path d="M7 29h5c10 0 8-18 17-18h4" stroke="#bce7d9" stroke-width="4" stroke-linecap="round"/></svg>ShiftWeave</div>
+<div class="topActions"><button id="edit">Edit shift</button><button id="save">Save</button><button id="open">Open</button><button id="export">Export</button><button id="print">Print</button></div>
+</div></header>
+<main class="wrap">
+<section class="ticket" aria-label="Current shift">
+<div class="event"><div class="eyebrow" id="tag">SAMPLE SHIFT</div><h1 id="title"></h1><div id="when"></div></div>
+<svg class="poster" role="img" aria-label="A cat playing guitar under a crescent moon" viewBox="0 0 355 150">
+<defs><path id="star" d="M0 -12Q1 0 10 0Q1 1 0 12Q-1 1 -10 0Q-1 -1 0 -12Z"/></defs>
+<g fill="none" stroke="#ba731e" stroke-width="1.6"><path d="M2 141Q41 27 120 83T287 66T362 52"/><path d="M6 150Q47 36 121 92T291 75T362 61"/><path d="M12 158Q53 45 124 101T297 84T362 70"/></g>
+<circle cx="150" cy="83" r="76" fill="#ef6547"/><path fill="#fff6dd" d="M275 3a38 38 0 1 0 37 51A39 39 0 0 1 275 3"/>
+<g fill="#172c31"><use href="#star" x="58" y="34"/><use href="#star" x="325" y="33"/><use href="#star" x="265" y="104"/>
+<path d="M106 79Q95 65 108 19L131 37Q142 34 157 37L182 19Q190 62 181 72Q198 112 205 153H83Q84 109 106 79Z"/>
+<path fill="none" stroke="#172c31" stroke-linecap="round" stroke-width="13" d="M120 128Q69 151 54 114C35 79 91 76 74 105"/>
+<path d="M225 32l20 -5 -2 9 -12 2v16c-8 9-18-2-6-5zM69 46l15 -5v7l-10 3v11c-7 7-14-2-5-4z"/>
+</g>
+<g fill="none" stroke="#fff5d4" stroke-width="3" stroke-linecap="round"><path d="M116 56q6 7 13 0m25 0q6 7 12 0M140 63q5 6 8 0M132 68q6 10 12-1q5 9 11 1M114 65l-16-4m16 10-18 1m74-7 19-4m-19 10 19 1"/></g>
+<g transform="translate(158 114) rotate(-24)" stroke="#172c31" stroke-width="3"><path d="M19 -14Q28 -31 9 -31Q-3 -32 -16 -27Q-55 -42 -57 -7Q-62 23 -39 30Q-29 35 -11 26Q-7 21 8 25Q30 30 22 12Z" fill="#bce7d9"/><path fill="#fff5d4" d="M0 -7H100L124 -12V7L100 6H0Z"/><circle fill="#172c31" r="13"/><path stroke-width="2" d="M-33-10V10M25 -7V6M42 -7V6M59 -7V6M76 -7V6M93 -7V6"/><path stroke-width="1" stroke="#fff5d4" d="M-34 -2H107M-34 2H107"/></g>
+<g fill="#172c31"><ellipse cx="206" cy="99" rx="13" ry="10"/><ellipse cx="125" cy="111" rx="17" ry="10" transform="rotate(23 125 111)"/></g>
+<use href="#star" x="244" y="127" fill="#fff6dd"/>
+</svg>
+<div class="tally"><span class="eyebrow">ON DUTY</span><strong id="number"></strong><span id="capacity"></span></div>
+</section>
+<div id="live" role="status" aria-atomic="true"></div>
+<div class="grid">
+<section class="board" aria-label="Shift board">
+<div class="row head"><h2>Duty board</h2><span>One person per post</span></div>
+<div id="posts"></div>
+<div class="row head team"><h2>Volunteer list</h2><span>Attendance &amp; training</span></div>
+<div id="people"></div>
+</section>
+<aside aria-label="Repair coverage" id="repair"></aside>
+</div>
+<p class="foot">One shift at a time. Use aliases only. No network requests or notifications. <button id="reset">Restore sample</button></p>
+<section id="handoff"></section>
+</main>
+<dialog id="editor" aria-labelledby="editorTitle"></dialog>
+<dialog id="files" aria-labelledby="fileTitle"></dialog>
+</body>
+</html>
